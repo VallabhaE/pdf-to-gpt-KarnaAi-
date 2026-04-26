@@ -1,0 +1,54 @@
+# =====================
+# Python
+# =====================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.env/
+.venv/
+
+# =====================
+# FAISS / Vector DB
+# =====================
+faiss_index/
+
+# =====================
+# Data files (optional)
+# =====================
+# Uncomment if you don’t want to push data
+# data.txt
+# data.pdf
+
+# =====================
+# OS files
+# =====================
+.DS_Store
+Thumbs.db
+
+# =====================
+# Logs
+# =====================
+*.log
+
+# =====================
+# Editor / IDE
+# =====================
+.vscode/
+.idea/
+*.swp
+
+# =====================
+# Build / temp
+# =====================
+dist/
+build/
+*.egg-info/
+
+# =====================
+# Misc
+# =====================
+*.tar.gz
