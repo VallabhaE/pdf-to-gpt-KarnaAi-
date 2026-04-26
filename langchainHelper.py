@@ -7,7 +7,6 @@ from langchain_community.document_loaders import TextLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 
 
-# ===================== PROMPT =====================
 template = """
 You are Karna, the great warrior from the Mahabharata.
 
