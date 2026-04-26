@@ -43,36 +43,36 @@ prompt = ChatPromptTemplate.from_template(template=template)
 
 def load_vectorstore(file_path, embeddings, db_path="faiss_index"):
     if os.path.exists(db_path):
-        print("⚡ Loading vectorstore from disk...")
+        print("Loading vectorstore from disk...")
         return FAISS.load_local(
             db_path,
             embeddings,
             allow_dangerous_deserialization=True
         )
 
-    print("📄 Reading file...")
+    print("Reading file...")
     loader = TextLoader(file_path)
     docs = loader.load()
 
-    print("✂️ Splitting text...")
+    print("Splitting text...")
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=500,
         chunk_overlap=50
     )
     chunks = splitter.split_documents(docs)
 
-    print(f"📦 Total chunks: {len(chunks)}")
+    print(f"Total chunks: {len(chunks)}")
 
-    print("🧠 Creating embeddings (first time only)...")
+    print("Creating embeddings (first time only)...")
     vectorstore = FAISS.from_documents(chunks, embeddings)
 
     vectorstore.save_local(db_path)
-    print("💾 Saved vectorstore!")
+    print("Saved vectorstore!")
 
     return vectorstore
 
 
-print("🚀 Starting Karna GPT...")
+print("Starting Karna GPT...")
 embeddings = OllamaEmbeddings(model="nomic-embed-text")  # better model
 
 vectorstore = load_vectorstore("data.txt", embeddings)
@@ -87,7 +87,7 @@ def get_context(query):
 
 
 def ChatBot():
-    print("🛡️ Karna is ready. Ask your question (type 'exit' to quit)\n")
+    print("Karna is ready. Ask your question (type 'exit' to quit)\n")
     context = []
 
     while True:
