@@ -92,6 +92,8 @@ def ChatBot():
 
     while True:
         userInp = input("You: ")
+        if userInp.lower() == "exit":
+            os._exit(0)
 
         if userInp.lower() in ["exit", "quit"]:
             print("Karna: Farewell, warrior.")
